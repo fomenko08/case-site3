@@ -1,0 +1,589 @@
+import random
+from telegram import Update, ReplyKeyboardMarkup
+from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
+
+users = {}
+
+CASES = {
+    "small": {"price": 25, "drops": ["🟦 Обычный", "🟪 Редкий"]},
+    "big": {"price": 50, "drops": ["🟦 Обычный", "🟪 Редкий", "🟨 Легендарный"]}
+}
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    user_id = update.effective_user.id
+    if user_id not in users:
+        users[user_id] = 100
+
+    keyboard = [
+        ["🎁 Малый кейс (25)", "🎁 Большой кейс (50)"],
+        ["💰 Баланс"]
+    ]
+    await update.message.reply_text(
+        "🐹 Добро пожаловать в ХомаЧат Кейсы!\n"
+        "Тебе начислено 100 монет 💰",
+        reply_markup=ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+    )
+
+async def balance(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    bal = users.get(update.effective_user.id, 0)
+    await update.message.reply_text(f"💰 Твой баланс: {bal} монет")
+
+async def message_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    text = update.message.text
+    user_id = update.effective_user.id
+
+    if user_id not in users:
+        users[user_id] = 100
+
+    if "Малый" in text:
+        await open_case(update, "small")
+    elif "Большой" in text:
+        await open_case(update, "big")
+    elif "Баланс" in text:
+        await balance(update, context)
+
+async def open_case(update, case_type):
+    user_id = update.effective_user.id
+    case = CASES[case_type]
+
+    if users[user_id] < case["price"]:
+        await update.message.reply_text("❌ Недостаточно монет!")
+        return
+
+    users[user_id] -= case["price"]
+    drop = random.choice(case["drops"])
+
+    await update.message.reply_text(
+        f"🎁 Ты открыл кейс!\n"
+        f"🎉 Выпало: {drop}\n"
+        f"💰 Остаток: {users[user_id]} монет"
+    )
+
+app = ApplicationBuilder().token("ВАШ_BOT_TOKEN").build()
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+app.add_handler(CommandHandler("help", start))
+app.add_handler(CommandHandler("menu", start))
+app.add_handler(CommandHandler("profile", balance))
+app.add_handler(CommandHandler("case", start))
+app.add_handler(CommandHandler("stats", balance))
+app.add_handler(CommandHandler("wallet", balance))
+app.add_handler(CommandHandler("shop", start))
+app.add_handler(CommandHandler("play", start))
+app.add_handler(CommandHandler("open", start))
+app.add_handler(CommandHandler("кейсы", start))
+app.add_handler(CommandHandler("баланс", balance))
+app.add_handler(CommandHandler("монеты", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+app.add_handler(CommandHandler("case", start))
+app.add_handler(CommandHandler("open", start))
+app.add_handler(CommandHandler("menu", start))
+app.add_handler(CommandHandler("help", start))
+app.add_handler(CommandHandler("wallet", balance))
+app.add_handler(CommandHandler("profile", balance))
+app.add_handler(CommandHandler("shop", start))
+app.add_handler(CommandHandler("play", start))
+app.add_handler(CommandHandler("stats", balance))
+app.add_handler(CommandHandler("кейсы", start))
+app.add_handler(CommandHandler("баланс", balance))
+app.add_handler(CommandHandler("монеты", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+app.add_handler(CommandHandler("case", start))
+app.add_handler(CommandHandler("open", start))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("balance", balance))
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHa
